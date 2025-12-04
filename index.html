@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Study Progress Jar — Kartun Jar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="login-card">
+    <h2>Welcome Back!</h2>
+    <div class="input-box">
+      <input type="text" id="username" placeholder="Enter your name" />
+    </div>
+    <button id="login-btn">Login</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" aria-live="polite">
+    <header>
+      <h1>Hello, <span id="displayName"></span> 👋</h1>
+      <div class="target">
+        <label for="dailyTarget">Daily target (minutes):</label>
+        <input id="dailyTarget" type="number" min="1" value="120" />
+      </div>
+    </header>
+
+    <!-- CONTROLS -->
+    <section id="controls">
+      <div id="task-input">
+        <select id="subject">
+          <option value="">Choose Subject</option>
+        </select>
+
+        <input type="number" id="duration" placeholder="Est. minutes" min="1" />
+        <button id="addTask">Add Task</button>
+      </div>
+
+      <div id="session-controls">
+        <div id="timer-display">00:00:00</div>
+        <div class="buttons">
+          <button id="startBtn">Start</button>
+          <button id="pauseBtn" disabled>Pause</button>
+          <button id="stopBtn" disabled>Stop</button>
+          <button id="resetBtn">Reset Jar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN AREA -->
+    <main>
+      <section id="left-col">
+        <h2>Tasks</h2>
+        <div id="task-area" aria-label="Tasks drop area"></div>
+      </section>
+
+      <section id="right-col">
+        <h2>Study Jar</h2>
+        <div id="jar-wrap" aria-hidden="false">
+          <!-- SVG Jar (cartoon) -->
+          <svg id="jar-svg" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" role="img">
+            <!-- glass outline -->
+            <defs>
+              <clipPath id="jarClip">
+                <!-- simplified jar silhouette for clipping the fill -->
+                <path id="jarPath" d="M60 30 h80 a10 10 0 0 1 10 10 v20 a8 8 0 0 1 -6 7c-12 3-20 8-20 16v120c0 8-6 12-12 12s-12-4-12-12V90c0-8-8-13-20-16a8 8 0 0 1-6-7V40a10 10 0 0 1 10-10z"/>
+              </clipPath>
+            </defs>
+
+            <!-- decorative background -->
+            <rect x="0" y="0" width="200" height="300" rx="12" fill="transparent"/>
+
+            <!-- fluid group (will be clipped to jar shape) -->
+            <g clip-path="url(#jarClip)">
+              <!-- liquid (we will move this rect up/down) -->
+              <rect id="liquid" x="60" y="200" width="80" height="200" rx="6" />
+              <!-- subtle waves (two paths) -->
+              <g id="waves">
+                <path id="wave1" d="M60 200 q20 10 40 0 t40 0 v50 h-80 z" opacity="0.12" />
+                <path id="wave2" d="M60 210 q20 8 40 0 t40 0 v40 h-80 z" opacity="0.06" />
+              </g>
+            </g>
+
+            <!-- glass outline stroke -->
+            <use href="#jarPath" fill="none" stroke="#2b6cb0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+            <!-- label -->
+            <text x="100" y="270" font-size="12" text-anchor="middle" fill="#123" id="jar-percent-label">0%</text>
+          </svg>
+        </div>
+
+        <div id="stats">
+          <div>Total studied: <span id="studiedMinutes">0</span> min</div>
+          <div>Daily target: <span id="targetMinutes">120</span> min</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+:root{
+  --bg1:#e3f2fd;
+  --bg2:#fff;
+  --accent:#1976d2;
+  --glass:#dff1ff;
+  --liquid:#54a0ff;
+  --liquid-dark:#3b82f6;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  min-height:100vh;
+  margin:0;
+  padding:28px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+
+#login-card{
+  width:360px;
+  background:white;
+  padding:22px;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(12,40,80,0.08);
+}
+#login-card h2{margin-bottom:12px;text-align:center}
+.input-box input{
+  width:100%;
+  padding:10px;
+  border:2px solid #bbdefb;
+  border-radius:10px;
+  font-size:15px;
+}
+#login-btn{
+  margin-top:12px;
+  width:100%;
+  padding:10px;
+  background:var(--accent);
+  color:white;border:none;border-radius:10px;cursor:pointer;
+}
+
+#dashboard{
+  display:none;
+  max-width:1100px;
+  width:1000px;
+  background:white;
+  padding:22px 26px;
+  border-radius:16px;
+  box-shadow:0 12px 30px rgba(12,40,80,0.08);
+}
+
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+header h1{font-size:20px}
+header .target input{width:90px;padding:6px;border-radius:8px;border:2px solid #e2f0ff}
+
+#controls{display:flex;gap:18px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+#task-input{display:flex;gap:8px}
+#task-input select, #task-input input{
+  padding:10px;border-radius:10px;border:2px solid #cfe7ff;
+}
+#addTask{padding:10px 12px;border-radius:10px;background:var(--accent);color:#fff;border:none;cursor:pointer}
+
+#session-controls{display:flex;flex-direction:column;align-items:center;gap:8px}
+#timer-display{font-family:monospace;background:#f5f9ff;padding:8px 12px;border-radius:8px;border:1px solid #e6f0ff}
+.buttons button{margin-right:6px;padding:8px 10px;border-radius:8px;border:none;background:#1976d2;color:#fff;cursor:pointer}
+.buttons button[disabled]{opacity:0.45;cursor:not-allowed}
+
+main{display:flex;gap:22px}
+#left-col{flex:1;min-width:280px}
+#right-col{width:360px;display:flex;flex-direction:column;gap:12px;align-items:center}
+
+#task-area{
+  background:#f8fbff;border:2px dashed #dbeeff;padding:12px;border-radius:12px;min-height:240px;
+}
+.task{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;margin:8px 0;background:#e8f5ff;cursor:grab}
+.task .label{font-weight:600}
+.task .small{font-size:13px;color:#234a6b}
+.task button{margin-left:8px;padding:6px 8px;border-radius:8px;border:none;background:#2b6cb0;color:#fff;cursor:pointer}
+
+#jar-wrap{width:240px;height:360px;display:flex;justify-content:center;align-items:center}
+#jar-svg{width:220px;height:330px}
+#liquid{fill:var(--liquid); transition: y .6s ease, height .6s ease }
+#waves{transition: opacity .6s ease }
+#wave1,#wave2{fill:var(--liquid-dark)}
+
+#stats{background:#f6fbff;padding:10px;border-radius:10px;border:1px solid #e6f6ff;width:100%;text-align:center}
+#studiedMinutes{font-weight:700}
+#targetMinutes{font-weight:700}
+
+@media (max-width:900px){
+  body{padding:18px}
+  #dashboard{width:100%}
+  main{flex-direction:column}
+  #right-col{width:100%}
+}
